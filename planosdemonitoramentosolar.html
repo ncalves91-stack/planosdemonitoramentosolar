@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Planos de monitoramento solar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #f0f9f4 0%, #e6f0ea 100%);
+            color: #1a2e2a;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0b5e3c, #1f8a4c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .header p {
+            font-size: 1rem;
+            color: #2c5546;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .plans-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .plan-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        .plan-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+        .plan-card.recommended {
+            border: 2px solid #f3b33d;
+            box-shadow: 0 25px 40px -12px rgba(243, 179, 61, 0.25);
+        }
+        .recommended-tag {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f3b33d;
+            color: #2c3e2b;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .plan-header {
+            padding: 1.8rem 1.5rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid #eef2f0;
+        }
+        .plan-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a6d4c;
+            line-height: 1;
+            margin: 0.75rem 0;
+        }
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #5c7a6c;
+        }
+        .plan-description {
+            font-size: 0.85rem;
+            color: #5e7a6e;
+            margin-top: 0.5rem;
+        }
+        .plan-features {
+            padding: 1.5rem;
+            background: #fefefc;
+        }
+        .plan-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .plan-features li {
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f0f3f1;
+        }
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        .check-icon {
+            color: #1f8a4c;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-width: 22px;
+        }
+        .muted-icon {
+            color: #ccc;
+            font-size: 1.1rem;
+            min-width: 22px;
+        }
+        .plan-footer {
+            padding: 1.2rem 1.5rem 1.5rem;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #eef2f0;
+        }
+        .btn-plan {
+            display: inline-block;
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #1a6d4c;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-plan:hover {
+            background: #0e553b;
+            transform: scale(0.98);
+        }
+        .btn-outline {
+            background: white;
+            color: #1a6d4c;
+            border: 1.5px solid #1a6d4c;
+        }
+        .btn-outline:hover {
+            background: #eef6f2;
+            transform: scale(0.98);
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.75rem;
+            color: #4a6b5e;
+            background: rgba(255,255,240,0.6);
+            padding: 1rem;
+            border-radius: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 900px) {
+            .plans-grid {
+                gap: 1.5rem;
+            }
+            .header h1 {
+                font-size: 1.7rem;
+            }
+        }
+        @media (max-width: 700px) {
+            .plan-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Planos de monitoramento solar</h1>
+        <p>Escolha o acompanhamento ideal para seu sistema. O diagnóstico completo (R$197) já inclui o primeiro mês de assinatura.</p>
+    </div>
+
+    <div class="plans-grid">
+        <!-- Básico -->
+        <div class="plan-card">
+            <div class="plan-header">
+                <div class="plan-name">Básico</div>
+                <div class="plan-price">R$ 49,90<span>/mês</span></div>
+                <div class="plan-description">A partir do 2º mês. Taxa de ativação: R$197</div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><span class="check-icon">✓</span> Relatório mensal</li>
+                    <li><span class="check-icon">✓</span> Indicador de saúde (semáforo)</li>
+                    <li><span class="check-icon">✓</span> Geração real vs esperada</li>
+                    <li><span class="check-icon">✓</span> Perda financeira acumulada</li>
+                    <li><span class="check-icon">✓</span> Projeção de perda futura</li>
+                    <li><span class="muted-icon">✗</span> Alertas proativos</li>
+                    <li><span class="muted-icon">✗</span> Suporte remoto</li>
+                    <li><span class="muted-icon">✗</span> Histórico completo</li>
+                </ul>
+            </div>
+            <div class="plan-footer">
+                <a href="{{LINK_LAUDO}}" class="btn-plan btn-outline">Acessar laudo →</a>
+            </div>
+        </div>
+
+        <!-- Essencial (recomendado) -->
+        <div class="plan-card recommended">
+            <div class="recommended-tag">🌟 MAIS VENDIDO</div>
+            <div class="plan-header">
+                <div class="plan-name">Essencial</div>
+                <div class="plan-price">R$ 79,90<span>/mês</span></div>
+                <div class="plan-description">A partir do 2º mês. Taxa de ativação: R$197</div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><span class="check-icon">✓</span> Relatório quinzenal</li>
+                    <li><span class="check-icon">✓</span> Indicador de saúde (semáforo)</li>
+                    <li><span class="check-icon">✓</span> Geração real vs esperada</li>
+                    <li><span class="check-icon">✓</span> Perda financeira acumulada</li>
+                    <li><span class="check-icon">✓</span> Projeção de perda futura</li>
+                    <li><span class="check-icon">✓</span> Alertas proativos (e-mail)</li>
+                    <li><span class="check-icon">✓</span> Suporte remoto (WhatsApp – 48h)</li>
+                    <li><span class="muted-icon">✗</span> Histórico completo</li>
+                </ul>
+            </div>
+            <div class="plan-footer">
+                <a href="{{LINK_LAUDO}}" class="btn-plan">Acessar laudo →</a>
+            </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card">
+            <div class="plan-header">
+                <div class="plan-name">Premium</div>
+                <div class="plan-price">R$ 129,90<span>/mês</span></div>
+                <div class="plan-description">A partir do 2º mês. Taxa de ativação: R$197</div>
+            </div>
+            <div class="plan-features">
+                <ul>
+                    <li><span class="check-icon">✓</span> Relatório semanal</li>
+                    <li><span class="check-icon">✓</span> Indicador de saúde (semáforo)</li>
+                    <li><span class="check-icon">✓</span> Geração real vs esperada</li>
+                    <li><span class="check-icon">✓</span> Perda financeira acumulada</li>
+                    <li><span class="check-icon">✓</span> Projeção de perda futura</li>
+                    <li><span class="check-icon">✓</span> Alertas proativos (e-mail + WhatsApp)</li>
+                    <li><span class="check-icon">✓</span> Suporte remoto (WhatsApp – 24h)</li>
+                    <li><span class="check-icon">✓</span> Histórico completo*</li>
+                </ul>
+            </div>
+            <div class="plan-footer">
+                <a href="{{LINK_LAUDO}}" class="btn-plan btn-outline">Acessar laudo →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        🔍 *Histórico completo disponível para sistemas compatíveis.<br>
+        O valor de R$197 (taxa de ativação) inclui o primeiro laudo detalhado + o primeiro mês de assinatura do plano escolhido.<br>
+        A partir do segundo mês, cobramos apenas a mensalidade do plano.
+    </div>
+</div>
+</body>
+</html>
